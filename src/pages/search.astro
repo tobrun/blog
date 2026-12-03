@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Search" description="Search every post on the blog." noindex>
+  <link slot="head" href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Search</h1>
+  <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+    Tip: press{' '}
+    <kbd class="rounded border border-zinc-300 px-1 font-mono dark:border-zinc-700">Ctrl</kbd> /
+    <kbd class="rounded border border-zinc-300 px-1 font-mono dark:border-zinc-700">⌘</kbd> +
+    <kbd class="rounded border border-zinc-300 px-1 font-mono dark:border-zinc-700">K</kbd> on any
+    page.
+  </p>
+  <div id="search" class="mt-6"></div>
+  <noscript>
+    <p class="mt-6">Search needs JavaScript.</p>
+  </noscript>
+</BaseLayout>
+
+<style is:global>
+  #search {
+    --pagefind-ui-font: inherit;
+    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-border-radius: 6px;
+  }
+  .dark #search {
+    --pagefind-ui-text: #e4e4e7;
+    --pagefind-ui-background: #18181b;
+    --pagefind-ui-border: #3f3f46;
+    --pagefind-ui-tag: #27272a;
+  }
+</style>
+
+<script>
+  // Pagefind's index only exists after `npm run build`; in dev the import fails.
+  type PagefindUIConstructor = new (options: Record<string, unknown>) => unknown;
+
+  async function init() {
+    const el = document.getElementById('search')!;
+    try {
+      const url = '/pagefind/pagefind-ui.js';
+      await import(/* @vite-ignore */ url);
+      const { PagefindUI } = window as unknown as { PagefindUI: PagefindUIConstructor };
+      new PagefindUI({ element: el, showSubResults: true, showImages: false, resetStyles: false });
+      const input = el.querySelector<HTMLInputElement>('input');
+      const q = new URLSearchParams(location.search).get('q');
+      if (input) {
+        input.setAttribute('aria-label', 'Search posts');
+        if (q) {
+          input.value = q;
+          input.dispatchEvent(new Event('input'));
+        }
+        input.focus();
+      }
+    } catch {
+      el.innerHTML =
+        '<p>Search is available after <code>npm run build</code> (try <code>npm run preview</code>).</p>';
+    }
+  }
+  init();
+</script>
