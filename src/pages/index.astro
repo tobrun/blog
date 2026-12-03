@@ -1,20 +1,154 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostList from '../components/PostList.astro';
-import { getPosts } from '../utils/posts';
+import LeadPost from '../components/LeadPost.astro';
+import Trail from '../components/Trail.astro';
+import TopicGrid from '../components/TopicGrid.astro';
+import { getPosts, getTags } from '../utils/posts';
 import { SITE } from '../site.config';
 
-const posts = (await getPosts()).slice(0, SITE.postsPerPage);
+const posts = await getPosts();
+const [latest, ...rest] = posts;
+const earlier = rest.slice(0, SITE.postsPerPage - 1);
+const tags = [...(await getTags())];
+const feed = new URL('rss.xml', Astro.site).href;
 ---
 
 <BaseLayout>
-  <section class="mb-6">
-    <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">{SITE.title}</h1>
-    <p class="mt-2 text-lg text-zinc-600 dark:text-zinc-400">{SITE.tagline}</p>
+  <section class="hero" aria-labelledby="site-title">
+    <div class="container stage">
+      <div class="intro">
+        <h1 id="site-title">{SITE.title}</h1>
+        <p class="lead">{SITE.tagline}</p>
+        <div class="actions">
+          <a href="/blog/" class="btn btn--primary">
+            Browse the archive
+          </a>
+          <a href="/rss.xml" class="btn">
+            Follow by RSS
+          </a>
+        </div>
+      </div>
+      {latest && (
+        <div>
+          <h2 class="visually-hidden">Latest posts</h2>
+          <LeadPost post={latest} />
+        </div>
+      )}
+    </div>
   </section>
-  <h2 class="sr-only">Latest posts</h2>
-  <PostList posts={posts} headingLevel="h3" />
-  <p class="mt-6">
-    <a href="/blog/">All posts →</a>
-  </p>
+
+  {earlier.length > 0 && (
+    <section class="section" aria-labelledby="earlier-title">
+      <div class="container">
+        <div class="head-block">
+          <h2 id="earlier-title">Earlier posts</h2>
+        </div>
+        <Trail posts={earlier} headingLevel="h3" />
+        {rest.length > earlier.length && (
+          <p class="more">
+            <a href="/blog/" class="btn">
+              All {posts.length} posts
+            </a>
+          </p>
+        )}
+      </div>
+    </section>
+  )}
+
+  {tags.length > 0 && (
+    <section class="section section--band" aria-labelledby="topics-title">
+      <div class="container">
+        <div class="head-block">
+          <h2 id="topics-title">Topics</h2>
+        </div>
+        <TopicGrid tags={tags} />
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="feed-title">
+    <div class="container feed">
+      <div class="head-block">
+        <h2 id="feed-title">Follow along</h2>
+        <p class="lead muted">Every post reaches the feed in full the moment it is published.</p>
+      </div>
+      <div class="panel feed-url">
+        <p class="measured">{feed}</p>
+        <a href="/rss.xml" class="btn">
+          Open the feed
+        </a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    min-height: calc(100svh - var(--nav-h) - var(--space-2xl));
+    align-items: center;
+    padding-block: var(--space-2xl);
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--space-2xl);
+  }
+  .intro {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-lg);
+  }
+  .intro h1 {
+    max-width: 10ch;
+  }
+  .intro .lead {
+    margin: 0;
+    color: var(--color-ink-2);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+  }
+  .more {
+    margin: var(--space-xl) 0 0;
+  }
+  .feed {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--space-xl) var(--space-2xl);
+  }
+  .feed .head-block {
+    margin: 0;
+  }
+  .feed-url {
+    display: grid;
+    min-height: 19rem;
+    align-content: space-between;
+    justify-items: start;
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+  }
+  .feed-url p {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--color-ink-2);
+    font-size: var(--text-lg);
+  }
+  @media (max-width: 60rem) {
+    .hero {
+      min-height: 0;
+      padding-block: var(--space-xl) var(--space-2xl);
+    }
+    .stage,
+    .feed {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+  }
+</style>

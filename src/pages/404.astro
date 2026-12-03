@@ -1,5 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import Trail from '../components/Trail.astro';
+import { getPosts } from '../utils/posts';
+
+const latest = (await getPosts()).slice(0, 3);
 ---
 
 <BaseLayout
@@ -7,17 +12,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="The page you are looking for does not exist."
   noindex
 >
-  <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Page not found</h1>
-  <p class="mt-4">That page doesn't exist, or it has moved.</p>
-  <ul class="mt-6 list-inside list-disc space-y-1">
-    <li>
-      <a href="/">Home</a>
-    </li>
-    <li>
-      <a href="/blog/">Archive</a>
-    </li>
-    <li>
-      <a href="/search/">Search</a>
-    </li>
-  </ul>
+  <PageHead title="Page not found" lede="That page does not exist, or it has moved." fill>
+    <div class="actions">
+      <a href="/search/" class="btn btn--primary">
+        Search the posts
+      </a>
+      <a href="/" class="btn">
+        Home
+      </a>
+      <a href="/blog/" class="btn">
+        Archive
+      </a>
+    </div>
+    {latest.length > 0 && <Trail posts={latest} headingLevel="h2" label="Latest posts" />}
+  </PageHead>
 </BaseLayout>
+
+<style>
+  .page-trail {
+    width: 100%;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+  }
+</style>

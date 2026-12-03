@@ -1,16 +1,19 @@
+---
+---
+
 <button
   id="theme-toggle"
   type="button"
-  class="rounded p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-  aria-label="Toggle dark mode"
-  aria-pressed="false"
+  class="theme-toggle"
+  aria-label="Dark mode"
+  aria-pressed="true"
 >
   <svg
-    class="hidden size-5 dark:block"
+    class="icon-sun"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="2"
+    stroke-width="1.75"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
@@ -19,11 +22,11 @@
     <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
   </svg>
   <svg
-    class="size-5 dark:hidden"
+    class="icon-moon"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="2"
+    stroke-width="1.75"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
@@ -32,30 +35,68 @@
   </svg>
 </button>
 
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    border: var(--rule-hair) solid transparent;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+    transition:
+      color var(--dur-short) var(--ease-out),
+      background-color var(--dur-short) var(--ease-out);
+  }
+  .theme-toggle:hover {
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+  }
+  .theme-toggle:active {
+    background: var(--color-paper-3);
+  }
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+  .icon-moon {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .icon-sun {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .icon-moon {
+    display: block;
+  }
+</style>
+
 <script>
   const root = document.documentElement;
   const button = document.getElementById('theme-toggle')!;
+  const isDark = () => root.dataset.theme !== 'light';
 
   const sync = () => {
-    const dark = root.classList.contains('dark');
-    button.setAttribute('aria-pressed', String(dark));
-    // Other islands (Giscus) listen for this to follow the theme.
-    window.dispatchEvent(new CustomEvent('themechange', { detail: { dark } }));
+    button.setAttribute('aria-pressed', String(isDark()));
+    // Other islands (Giscus) listen for this to follow the colourway.
+    window.dispatchEvent(new CustomEvent('themechange', { detail: { dark: isDark() } }));
   };
 
   button.addEventListener('click', () => {
-    const dark = !root.classList.contains('dark');
-    root.classList.toggle('dark', dark);
+    const dark = !isDark();
+    root.dataset.theme = dark ? 'dark' : 'light';
     localStorage.setItem('theme', dark ? 'dark' : 'light');
     sync();
   });
 
-  // Follow the OS setting until the reader picks a theme explicitly.
+  // Follow the OS setting until the reader picks one explicitly.
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
     if (localStorage.getItem('theme')) return;
-    root.classList.toggle('dark', e.matches);
+    root.dataset.theme = e.matches ? 'dark' : 'light';
     sync();
   });
 
-  button.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+  button.setAttribute('aria-pressed', String(isDark()));
 </script>

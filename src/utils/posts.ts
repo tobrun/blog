@@ -1,4 +1,5 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
 
@@ -31,3 +32,28 @@ export function formatDate(date: Date): string {
     timeZone: 'UTC',
   });
 }
+
+/** ISO calendar date, the form the theme sets in its measured face: 2026-12-01. */
+export const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+
+const renderCache = new Map<string, Promise<{ minutes: number; headings: MarkdownHeading[] }>>();
+
+/** One render per post, shared by every list that needs its reading time or its headings. */
+function getRendered(post: Post) {
+  let rendered = renderCache.get(post.id);
+  if (!rendered) {
+    rendered = render(post).then(({ remarkPluginFrontmatter, headings }) => ({
+      minutes: Number(remarkPluginFrontmatter.minutes) || 1,
+      headings,
+    }));
+    renderCache.set(post.id, rendered);
+  }
+  return rendered;
+}
+
+/** Whole minutes to read a post, from the remark plugin's count of the rendered text. */
+export const getMinutes = async (post: Post) => (await getRendered(post)).minutes;
+
+/** The post's h2 headings, for the contents shown with the latest post. */
+export const getHeadings = async (post: Post) =>
+  (await getRendered(post)).headings.filter((h) => h.depth === 2);

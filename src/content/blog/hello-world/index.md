@@ -4,7 +4,7 @@ description: 'A tour of the stack behind this blog: Markdown files in Git, a sta
 pubDate: 2026-12-01
 tags: ['astro', 'meta']
 heroImage: ./hero.jpg
-heroImageAlt: 'Abstract blue gradient with soft circles'
+heroImageAlt: 'Faint grey circles on a graphite ground'
 ---
 
 Welcome! This first post explains how the blog works, partly as documentation for future me.

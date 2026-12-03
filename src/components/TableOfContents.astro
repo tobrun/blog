@@ -8,24 +8,87 @@ const headings = Astro.props.headings.filter((h) => h.depth === 2 || h.depth ===
 ---
 
 {headings.length >= 3 && (
-  <nav
-    aria-labelledby="toc-heading"
-    class="not-prose my-8 rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800"
-  >
-    <h2 id="toc-heading" class="mb-2 font-semibold text-zinc-900 dark:text-zinc-100">
-      On this page
-    </h2>
-    <ol class="space-y-1">
-      {headings.map(({ depth, slug, text }) => (
-        <li class={depth === 3 ? 'pl-4' : ''}>
-          <a
-            href={`#${slug}`}
-            class="text-zinc-700 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-          >
-            {text}
-          </a>
-        </li>
-      ))}
-    </ol>
+  <nav aria-label="On this page" class="toc panel no-print">
+    <details open data-toc>
+      <summary>On this page</summary>
+      <ol>
+        {headings.map(({ depth, slug, text }) => (
+          <li class={depth === 3 ? 'sub' : undefined}>
+            <a href={`#${slug}`}>{text}</a>
+          </li>
+        ))}
+      </ol>
+    </details>
   </nav>
 )}
+
+<style>
+  .toc {
+    padding: var(--space-md) var(--space-lg);
+  }
+  summary {
+    min-height: 32px;
+    color: var(--color-ink);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  ol {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: block;
+    padding: var(--space-2xs) 0 var(--space-2xs) var(--space-md);
+    border-inline-start: var(--rule-hair) solid var(--color-rule);
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color var(--dur-short) var(--ease-out);
+  }
+  a:hover {
+    color: var(--color-ink);
+  }
+  .sub a {
+    padding-inline-start: var(--space-xl);
+  }
+  /* amber is the current step */
+  a[aria-current='location'] {
+    border-inline-start-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+</style>
+
+<script>
+  const toc = document.querySelector<HTMLDetailsElement>('[data-toc]');
+  if (toc) {
+    // Open as a rail on wide screens, collapsed above the post on narrow ones.
+    const narrow = matchMedia('(max-width: 60rem)');
+    const place = () => (toc.open = !narrow.matches);
+    place();
+    narrow.addEventListener('change', place);
+
+    const links = new Map(
+      [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].map((a) => [a.hash.slice(1), a]),
+    );
+    const heads = [...links.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const mark = () => {
+      // The current step is the last heading that has reached the top fifth of the screen.
+      const line = innerHeight * 0.2;
+      let current = heads[0];
+      for (const h of heads) if (h.getBoundingClientRect().top <= line) current = h;
+      for (const [id, a] of links) {
+        if (current && id === current.id) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      }
+    };
+    addEventListener('scroll', mark, { passive: true });
+    addEventListener('resize', mark);
+    mark();
+  }
+</script>

@@ -1,6 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { renderOgImage } from '../../utils/og';
-import { formatDate, getPosts, type Post } from '../../utils/posts';
+import { getPosts, isoDate, type Post } from '../../utils/posts';
 import { SITE } from '../../site.config';
 
 export const getStaticPaths = (async () => {
@@ -14,9 +14,7 @@ export const getStaticPaths = (async () => {
 export const GET: APIRoute<{ post: Post | undefined }> = async ({ props }) => {
   const { post } = props;
   const png = await renderOgImage(
-    post
-      ? { title: post.data.title, subtitle: formatDate(post.data.pubDate) }
-      : { title: SITE.tagline, subtitle: SITE.title },
+    post ? { title: post.data.title, date: isoDate(post.data.pubDate) } : { title: SITE.tagline },
   );
   return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 };
