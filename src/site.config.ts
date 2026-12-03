@@ -2,8 +2,8 @@
 // Every value marked TODO is an Owner input; replace it before going live.
 
 export const SITE = {
-  // TODO: final production URL (no trailing slash), e.g. https://blog.example.com
-  url: 'https://blog.example.com',
+  // Final production URL (no trailing slash). Drives canonical links, OG, RSS, sitemap and robots.txt.
+  url: 'https://blog.tobrun.com',
   // TODO: blog title, tagline and language
   title: 'My Blog',
   tagline: 'Notes on software, tools and the craft of building things.',
