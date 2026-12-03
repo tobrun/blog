@@ -1,42 +1,32 @@
 ---
-title: 'Hello, world: how this blog is built'
-description: 'A tour of the stack behind this blog: Markdown files in Git, a static Astro build, Pagefind search and automatic deploys on Vercel.'
-pubDate: 2026-12-01
-tags: ['astro', 'meta']
-heroImage: ./hero.jpg
-heroImageAlt: 'Faint grey circles on a graphite ground'
+title: 'Hello, world'
+description: 'Reasons for starting a blog. For humans, by a human. The topics we will cover and the technical blog architecture.'
+pubDate: 2026-12-03
+tags: ['meta']
+heroImage: ./hero.png
+heroImageAlt: 'AI generated picture about topics of the blog'
 ---
 
-Welcome! This first post explains how the blog works, partly as documentation for future me.
-It also gives the search index a unique word to find: **flibbertigibbet**.
+Welcome! This first post explains why I'm starting a blog and what you can expect from it. I wanted to create a place where I can document my explorations and share the knowledge I gain more broadly.
 
-## The pipeline
+## For humans, by a human
 
-Every post is a Markdown file in a Git repository. Pushing to `main` triggers a build on Vercel,
-which publishes plain static HTML.
+Every text is authored by a human without any involvement of AI. While AI transforms all types of work we do, I still value the art of communication. Being able to write good texts is a skill I lacked when I started as a software engineer, but one I've increasingly grown to embrace and develop.
 
-![Diagram: Markdown flows into the Astro build, then Pagefind, then Vercel](./pipeline.png)
+Being able to properly set context in every situation, from writing tickets to PRDs and, nowadays, even prompts, is a super valuable skill that I hope to retain and keep improving through this blog.
 
-## Code blocks
+## Topics
 
-Syntax highlighting is done at build time by Shiki, with a light and a dark theme:
+I will post on a variety of topics, from AI engineering to platform topics to whatever excites me and where I feel there is something valuable to share for others to learn from.
 
-```ts
-import { getCollection } from 'astro:content';
+While I previously loved creating getting started guides and demos, I will try to focus purely on conveying ideas and concepts to inspire others to be ambitious with AI and technology.
 
-const posts = await getCollection('blog', ({ data }) => !data.draft);
-console.log(`${posts.length} published posts`);
-```
+I will, however, keep the topics technical and engineering-focused. While I have many passions outside of tech, I will keep my tennis, food, etc. out of it.
 
-```bash
-npm run build   # astro build && pagefind --site dist
-```
+## Blog Architecture
 
-## What ships to the browser
+In this section, I already want to break down how I set up this blog. I had a couple of requirements: I wanted to write blog posts in Markdown and deploy directly from GitHub (no FTP or whatnot). These requirements led me to adopt the following pipeline:
 
-Almost nothing. The theme toggle, search, share buttons and comments are the only JavaScript.
-Everything else is HTML and CSS.
+![Diagram: Pipeline Architecture](./diagram.png)
 
-### Why static?
-
-Static files are fast, cheap to host and hard to break. There is no server to patch.
+All source code for this system is availlable on [github.com/tobrun/blog](https://github.com/tobrun/blog).
