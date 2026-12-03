@@ -4,6 +4,7 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import TagList from '../components/TagList.astro';
+import ShareLinks from '../components/ShareLinks.astro';
 import Comments from '../components/Comments.astro';
 import { formatDate, ogUrl, postUrl, type Post } from '../utils/posts';
 
@@ -29,6 +30,7 @@ const {
   comments,
   draft,
 } = post.data;
+const url = new URL(postUrl(post), Astro.site).href;
 const image = ogImage ? ogImage.src : ogUrl(post);
 ---
 
@@ -82,6 +84,8 @@ const image = ogImage ? ogImage.src : ogUrl(post);
     <div class="prose prose-zinc dark:prose-invert max-w-[70ch]" data-pagefind-body>
       <slot />
     </div>
+
+    <ShareLinks title={title} url={url} />
   </article>
 
   {(prev || next) && (
