@@ -20,6 +20,19 @@ const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Runs before first paint so there is no flash of the wrong theme.
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const dark = stored
+          ? stored === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -29,8 +42,14 @@ const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col font-sans">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-zinc-900 focus:shadow"
+    >
+      Skip to content
+    </a>
     <Header />
-    <main class="mx-auto w-full max-w-3xl flex-1 px-5 py-10">
+    <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-5 py-10">
       <slot />
     </main>
     <Footer />
