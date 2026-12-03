@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import Pagination from '../../components/Pagination.astro';
+import { getPosts } from '../../utils/posts';
+import { SITE } from '../../site.config';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await getPosts(), { pageSize: SITE.postsPerPage });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const heading = page.currentPage === 1 ? 'Archive' : `Archive, page ${page.currentPage}`;
+---
+
+<BaseLayout title={heading} description={`All posts on ${SITE.title}, newest first.`}>
+  <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">{heading}</h1>
+  <p class="mt-2 text-zinc-600 dark:text-zinc-400">{page.total} posts</p>
+  <PostList posts={page.data} />
+  <Pagination
+    prev={page.url.prev}
+    next={page.url.next}
+    current={page.currentPage}
+    last={page.lastPage}
+  />
+</BaseLayout>

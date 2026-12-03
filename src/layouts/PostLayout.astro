@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import TagList from '../components/TagList.astro';
+import { formatDate, type Post } from '../utils/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, heroImage, heroImageAlt, draft } =
+  post.data;
+---
+
+<BaseLayout title={title} description={description}>
+  <article>
+    <header class="mb-8">
+      {draft && (
+        <p class="mb-4 rounded bg-amber-100 px-3 py-2 text-sm text-amber-900">
+          Draft: this post is hidden in production.
+        </p>
+      )}
+      <h1 class="text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
+        {title}
+      </h1>
+      <p class="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {updatedDate && (
+          <>
+            <span aria-hidden="true"> · </span>
+            Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time>
+          </>
+        )}
+      </p>
+      <div class="mt-4">
+        <TagList tags={tags} />
+      </div>
+    </header>
+
+    {heroImage && (
+      <Image
+        src={heroImage}
+        alt={heroImageAlt ?? ''}
+        width={1440}
+        class="mb-8 rounded-lg"
+        loading="eager"
+        fetchpriority="high"
+        layout="constrained"
+      />
+    )}
+
+    <div class="prose prose-zinc dark:prose-invert max-w-[70ch]">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

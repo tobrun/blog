@@ -1,21 +1,20 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../utils/posts';
 import { SITE } from '../site.config';
+
+const posts = (await getPosts()).slice(0, SITE.postsPerPage);
 ---
 
-<!doctype html>
-<html lang={SITE.lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>{SITE.title}</title>
-    <meta name="description" content={SITE.tagline} />
-  </head>
-  <body class="font-sans">
-    <main class="prose prose-zinc mx-auto px-5 py-16">
-      <h1>{SITE.title}</h1>
-      <p>{SITE.tagline}</p>
-    </main>
-  </body>
-</html>
+<BaseLayout>
+  <section class="mb-6">
+    <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">{SITE.title}</h1>
+    <p class="mt-2 text-lg text-zinc-600 dark:text-zinc-400">{SITE.tagline}</p>
+  </section>
+  <h2 class="sr-only">Latest posts</h2>
+  <PostList posts={posts} headingLevel="h3" />
+  <p class="mt-6">
+    <a href="/blog/">All posts →</a>
+  </p>
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import { AUTHOR, SOCIALS } from '../site.config';
+
+const labels: Record<keyof typeof SOCIALS, string> = {
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  x: 'X',
+  bluesky: 'Bluesky',
+  mastodon: 'Mastodon',
+};
+const links = (Object.keys(SOCIALS) as (keyof typeof SOCIALS)[])
+  .filter((key) => SOCIALS[key])
+  .map((key) => ({ href: SOCIALS[key], label: labels[key] }));
+---
+
+<footer class="border-t border-zinc-200 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+  <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-5 py-6">
+    <p>
+      © {new Date().getFullYear()} {AUTHOR.name}
+    </p>
+    <ul class="flex flex-wrap gap-4">
+      {links.map(({ href, label }) => (
+        <li>
+          <a href={href} rel="me noopener" class="hover:text-zinc-900 dark:hover:text-zinc-100">
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>

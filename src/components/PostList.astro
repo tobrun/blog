@@ -1,0 +1,18 @@
+---
+import PostCard from './PostCard.astro';
+import type { Post } from '../utils/posts';
+
+interface Props {
+  posts: Post[];
+  headingLevel?: 'h2' | 'h3';
+}
+const { posts, headingLevel } = Astro.props;
+---
+
+<ul class="divide-y divide-zinc-200 dark:divide-zinc-800">
+  {posts.map((post) => (
+    <li>
+      <PostCard post={post} headingLevel={headingLevel} />
+    </li>
+  ))}
+</ul>
