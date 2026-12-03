@@ -23,7 +23,8 @@ export async function GET(context: APIContext) {
         pubDate: post.data.pubDate,
         link: postUrl(post),
         categories: post.data.tags,
-        author: AUTHOR.name,
+        // RSS 2.0 <author> must be an email address; dc:creator takes a name.
+        customData: `<dc:creator><![CDATA[${AUTHOR.name}]]></dc:creator>`,
         content: sanitizeHtml(absolute, {
           allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
           allowedAttributes: {
@@ -42,6 +43,6 @@ export async function GET(context: APIContext) {
     items,
     trailingSlash: true,
     customData: `<language>${SITE.lang}</language><atom:link href="${new URL('rss.xml', site).href}" rel="self" type="application/rss+xml"/>`,
-    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
+    xmlns: { atom: 'http://www.w3.org/2005/Atom', dc: 'http://purl.org/dc/elements/1.1/' },
   });
 }
