@@ -10,6 +10,10 @@ export default defineConfig({
   site: SITE.url,
   output: 'static',
   trailingSlash: 'always',
+  build: {
+    // Styles are small; inlining removes a render-blocking request.
+    inlineStylesheets: 'always',
+  },
   integrations: [
     sitemap({
       filter: (page) => !/\/(search|404)\/?$/.test(page),
@@ -23,6 +27,7 @@ export default defineConfig({
     },
   },
   image: {
+    layout: 'constrained',
     responsiveStyles: true,
   },
   vite: {
