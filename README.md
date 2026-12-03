@@ -97,9 +97,9 @@ Comments stay hidden until `GISCUS.repoId` and `GISCUS.categoryId` are set.
 3. At your DNS provider, add a `CNAME` record for `blog` pointing to the target Vercel shows. Copy
    it from the dashboard rather than hard-coding a value. Vercel issues the TLS certificate
    automatically.
-4. In `vercel.json`, replace `YOUR-PROJECT.vercel.app` with the project's production `.vercel.app`
-   domain and `blog.example.com` with your subdomain. This 301-redirects the `.vercel.app` host so
-   search engines see only one. Preview URLs are not affected.
+4. `vercel.json` 301-redirects the project's `.vercel.app` host to the custom domain so search
+   engines see only one host. If you rename the project or change domains, update the `host` value
+   and `destination` there. Preview URLs are not affected.
 5. **Project → Analytics**: enable Web Analytics.
 
 ## CI

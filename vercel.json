@@ -7,8 +7,8 @@
   "redirects": [
     {
       "source": "/:path(.*)",
-      "has": [{ "type": "host", "value": "YOUR-PROJECT.vercel.app" }],
-      "destination": "https://blog.example.com/:path",
+      "has": [{ "type": "host", "value": "blog-eight-psi-19.vercel.app" }],
+      "destination": "https://blog.tobrun.com/:path",
       "permanent": true
     }
   ],
