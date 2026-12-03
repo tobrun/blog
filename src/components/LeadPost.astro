@@ -1,0 +1,145 @@
+---
+import TagList from './TagList.astro';
+import { AUTHOR } from '../site.config';
+import { getHeadings, getMinutes, isoDate, postUrl, type Post } from '../utils/posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+const minutes = await getMinutes(post);
+const contents = (await getHeadings(post)).slice(0, 5);
+---
+
+<article class="lead-post panel">
+  <div class="top">
+    <h2 class="title">
+      <a href={postUrl(post)} class="stretch">
+        {title}
+      </a>
+    </h2>
+    <p class="lede">{description}</p>
+  </div>
+  {contents.length > 0 && (
+    <nav aria-label="In this post" class="contents">
+      <ol>
+        {contents.map(({ slug, text }) => (
+          <li>
+            <a href={`${postUrl(post)}#${slug}`}>{text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+  <dl class="record">
+    <div>
+      <dt>Written by</dt>
+      <dd class="who">{AUTHOR.name}</dd>
+    </div>
+    <div>
+      <dt>Published</dt>
+      <dd class="measured when">
+        <time datetime={pubDate.toISOString()}>{isoDate(pubDate)}</time>
+      </dd>
+    </div>
+    <div>
+      <dt>Reading time</dt>
+      <dd class="measured">{minutes} min</dd>
+    </div>
+  </dl>
+  {tags.length > 0 && (
+    <div class="foot">
+      <TagList tags={tags} />
+    </div>
+  )}
+</article>
+
+<style>
+  .lead-post {
+    position: relative;
+    display: flex;
+    min-height: 30rem;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color var(--dur-short) var(--ease-out);
+  }
+  .lead-post:hover {
+    border-color: var(--color-rule-2);
+  }
+  .top {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: var(--space-md);
+    padding: var(--space-xl);
+  }
+  .title {
+    max-width: 22ch;
+    color: var(--color-ink);
+    font-size: var(--text-section);
+  }
+  .title a {
+    text-decoration: none;
+  }
+  .stretch::after {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    content: '';
+  }
+  .lede {
+    max-width: 48ch;
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-lead);
+    line-height: 1.45;
+  }
+  .contents {
+    position: relative;
+    z-index: 1;
+  }
+  .contents ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .contents li {
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+  .contents a {
+    display: block;
+    min-height: 44px;
+    padding: var(--space-sm) var(--space-xl);
+    color: var(--color-ink-2);
+    text-decoration: none;
+    transition:
+      background-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out);
+  }
+  .contents a:hover {
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+  }
+  .record {
+    border-width: var(--rule-hair) 0 0;
+    border-radius: 0;
+  }
+  .foot {
+    position: relative;
+    z-index: 1;
+    padding: var(--space-md) var(--space-xl) var(--space-lg);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+  @media (max-width: 40rem) {
+    .top {
+      padding: var(--space-lg);
+    }
+    .foot {
+      padding-inline: var(--space-lg);
+    }
+    .contents a {
+      padding-inline: var(--space-lg);
+    }
+  }
+</style>

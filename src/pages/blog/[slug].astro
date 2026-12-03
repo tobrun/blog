@@ -14,14 +14,9 @@ export async function getStaticPaths() {
 
 const { post, prev, next } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const minutes = Number(remarkPluginFrontmatter.minutes) || 1;
 ---
 
-<PostLayout
-  post={post}
-  headings={headings}
-  minutesRead={remarkPluginFrontmatter.minutesRead}
-  prev={prev}
-  next={next}
->
+<PostLayout post={post} headings={headings} minutes={minutes} prev={prev} next={next}>
   <Content />
 </PostLayout>

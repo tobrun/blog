@@ -4,8 +4,8 @@ A static [Astro 6](https://astro.build) blog. Posts are Markdown files in this r
 `main` deploys to Vercel, and every pull request gets a preview URL.
 
 **Built in:** tag pages, a paginated archive, full-text search (Pagefind), RSS with full content, a
-sitemap, generated Open Graph images, Giscus comments, share links, dark mode, reading time, a table
-of contents and Vercel Web Analytics.
+sitemap, generated Open Graph images, Giscus comments, share links, light and dark colourways, reading time, a table
+of contents that follows your place, copy buttons on code and Vercel Web Analytics.
 
 ## Quick start
 
@@ -72,7 +72,11 @@ sitemap and `robots.txt`.
 
 Other places to customise:
 
-- Brand colours: `--color-accent-*` in `src/styles/global.css`
+- Design system: the Console look lives in `src/styles/tokens.css` (colour,
+  type, space, with the graphite dark and the paper light colourway) and `src/styles/global.css`
+  (buttons, panels, the post trail and the prose). Amber marks a person (the author, the current
+  heading, the main action) and cool blue marks a time. Change colours in `tokens.css` only.
+- Typefaces: Host Grotesk and Atkinson Hyperlegible Mono, self-hosted through `@fontsource`
 - Avatar: `public/avatar.png`; favicon: `public/favicon.svg`
 - Social card design: `src/utils/og.ts`
 

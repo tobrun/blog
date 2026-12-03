@@ -1,0 +1,118 @@
+---
+import TagList from './TagList.astro';
+import { getMinutes, isoDate, postUrl, type Post } from '../utils/posts';
+
+interface Props {
+  post: Post;
+  headingLevel?: 'h2' | 'h3';
+}
+const { post, headingLevel: Heading = 'h3' } = Astro.props;
+const { title, description, pubDate, tags, draft } = post.data;
+const minutes = await getMinutes(post);
+---
+
+<article class="entry">
+  <p class="stamp measured when">
+    <time datetime={pubDate.toISOString()}>{isoDate(pubDate)}</time>
+  </p>
+  <div class="body">
+    <Heading class="title">
+      <a href={postUrl(post)} class="stretch">
+        {title}
+      </a>
+    </Heading>
+    <p class="desc">{description}</p>
+  </div>
+  <div class="meta">
+    <TagList tags={tags} />
+    <p class="measured muted">{minutes} min</p>
+    {draft && (
+      <p class="draft" role="status">
+        Draft
+      </p>
+    )}
+  </div>
+</article>
+
+<style>
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 15rem);
+    gap: var(--space-md) var(--gap-columns);
+    padding: var(--space-xl) var(--space-lg) var(--space-xl) var(--space-xl);
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+  .entry:hover {
+    background: var(--color-paper-2);
+  }
+  .stamp {
+    margin: 0;
+    padding-top: 0.45em;
+  }
+  .title {
+    max-width: none;
+    color: var(--color-ink);
+    font-size: var(--text-title);
+  }
+  .title a {
+    text-decoration: none;
+  }
+  .title a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: 0.2em;
+  }
+  /* the whole entry is the link; tags sit above it */
+  .stretch::after {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    content: '';
+  }
+  .desc {
+    max-width: 60ch;
+    margin: var(--space-xs) 0 0;
+    color: var(--color-muted);
+  }
+  .meta {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: end;
+    align-content: start;
+    gap: var(--space-sm);
+    text-align: end;
+  }
+  .meta p {
+    margin: 0;
+  }
+  .meta :global(.chips) {
+    justify-content: flex-end;
+  }
+  .draft {
+    padding: 2px var(--space-sm);
+    border: var(--rule-hair) solid var(--color-accent);
+    border-radius: 4px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  @media (max-width: 60rem) {
+    .entry {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline: var(--space-lg);
+    }
+    .stamp {
+      padding-top: 0;
+    }
+    .meta {
+      justify-items: start;
+      text-align: start;
+    }
+    .meta :global(.chips) {
+      justify-content: flex-start;
+    }
+  }
+</style>

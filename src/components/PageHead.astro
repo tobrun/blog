@@ -1,0 +1,54 @@
+---
+interface Props {
+  title: string;
+  lede?: string;
+  /** Fill the first screen (the 404 and search pages), instead of a banner above the list. */
+  fill?: boolean;
+}
+const { title, lede, fill = false } = Astro.props;
+---
+
+<section class:list={['page-head', { fill }]}>
+  <div class="container">
+    <h1>{title}</h1>
+    {lede && <p class="lead muted">{lede}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-head {
+    padding-block: var(--space-3xl) var(--space-lg);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .page-head.fill {
+    display: grid;
+    min-height: calc(100svh - var(--nav-h));
+    align-items: center;
+    padding-block: var(--space-2xl);
+  }
+  .container {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-md);
+  }
+  .container > :global(.trail) {
+    width: 100%;
+    margin-top: var(--space-xl);
+  }
+  h1 {
+    max-width: 14ch;
+    overflow-wrap: anywhere;
+  }
+  .lead {
+    margin: 0;
+  }
+  @media (max-width: 60rem) {
+    .page-head {
+      padding-block: var(--space-2xl) var(--space-lg);
+    }
+    .page-head.fill {
+      min-height: 0;
+    }
+  }
+</style>

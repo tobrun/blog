@@ -9,23 +9,36 @@ const { prev, next, current, last } = Astro.props;
 ---
 
 {last > 1 && (
-  <nav aria-label="Pagination" class="mt-8 flex items-center justify-between text-sm">
+  <nav aria-label="Pagination" class="pagination">
     {prev ? (
-      <a href={prev} rel="prev">
-        ← Newer posts
+      <a href={prev} rel="prev" class="btn">
+        Newer posts
       </a>
     ) : (
       <span />
     )}
-    <span class="text-zinc-600 dark:text-zinc-400">
+    <p class="measured muted">
       Page {current} of {last}
-    </span>
+    </p>
     {next ? (
-      <a href={next} rel="next">
-        Older posts →
+      <a href={next} rel="next" class="btn">
+        Older posts
       </a>
     ) : (
       <span />
     )}
   </nav>
 )}
+
+<style>
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-2xl);
+  }
+  .pagination p {
+    margin: 0;
+  }
+</style>

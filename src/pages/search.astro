@@ -1,34 +1,52 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
 ---
 
 <BaseLayout title="Search" description="Search every post on the blog." noindex>
   <link slot="head" href="/pagefind/pagefind-ui.css" rel="stylesheet" />
-  <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Search</h1>
-  <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-    Tip: press{' '}
-    <kbd class="rounded border border-zinc-300 px-1 font-mono dark:border-zinc-700">Ctrl</kbd> /
-    <kbd class="rounded border border-zinc-300 px-1 font-mono dark:border-zinc-700">⌘</kbd> +
-    <kbd class="rounded border border-zinc-300 px-1 font-mono dark:border-zinc-700">K</kbd> on any
-    page.
-  </p>
-  <div id="search" class="mt-6"></div>
-  <noscript>
-    <p class="mt-6">Search needs JavaScript.</p>
-  </noscript>
+  <PageHead title="Search" fill>
+    <p class="tip muted">Searches the full text of every post, in your browser.</p>
+    <div id="search"></div>
+    <noscript>
+      <p>Search needs JavaScript.</p>
+    </noscript>
+  </PageHead>
 </BaseLayout>
 
 <style is:global>
   #search {
-    --pagefind-ui-font: inherit;
-    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-font: var(--font-body);
+    --pagefind-ui-primary: var(--color-accent);
+    --pagefind-ui-text: var(--color-ink);
+    --pagefind-ui-background: var(--color-paper-3);
+    --pagefind-ui-border: var(--color-muted);
+    --pagefind-ui-tag: var(--color-paper-2);
+    --pagefind-ui-border-width: 1px;
     --pagefind-ui-border-radius: 6px;
+    width: 100%;
+    max-width: 52rem;
+    min-height: 24rem;
   }
-  .dark #search {
-    --pagefind-ui-text: #e4e4e7;
-    --pagefind-ui-background: #18181b;
-    --pagefind-ui-border: #3f3f46;
-    --pagefind-ui-tag: #27272a;
+  #search .pagefind-ui__search-input {
+    height: 52px;
+  }
+  #search .pagefind-ui__result-link {
+    color: var(--color-ink);
+  }
+  #search .pagefind-ui__result-excerpt {
+    color: var(--color-ink-2);
+  }
+  #search mark {
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+  }
+</style>
+
+<style>
+  .tip {
+    margin: 0;
   }
 </style>
 

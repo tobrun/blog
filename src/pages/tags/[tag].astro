@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PostList from '../../components/PostList.astro';
+import PageHead from '../../components/PageHead.astro';
+import Trail from '../../components/Trail.astro';
 import { getTags } from '../../utils/posts';
 
 export async function getStaticPaths() {
@@ -12,10 +13,18 @@ const { tag } = Astro.params;
 const { posts } = Astro.props;
 ---
 
-<BaseLayout title={`Posts tagged #${tag}`} description={`All posts tagged #${tag}.`}>
-  <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">#{tag}</h1>
-  <p class="mt-2 text-zinc-600 dark:text-zinc-400">
-    {posts.length} {posts.length === 1 ? 'post' : 'posts'} · <a href="/tags/">All tags</a>
-  </p>
-  <PostList posts={posts} />
+<BaseLayout title={`Posts tagged ${tag}`} description={`All posts tagged ${tag}.`}>
+  <PageHead
+    title={tag!}
+    lede={`${posts.length} ${posts.length === 1 ? 'post' : 'posts'} tagged ${tag}, newest first.`}
+  >
+    <a href="/tags/" class="btn btn--small">
+      All tags
+    </a>
+  </PageHead>
+  <section class="section section--tight">
+    <div class="container">
+      <Trail posts={posts} headingLevel="h2" label={`Posts tagged ${tag}`} />
+    </div>
+  </section>
 </BaseLayout>

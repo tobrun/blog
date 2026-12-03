@@ -5,23 +5,35 @@ const enabled = Boolean(GISCUS.repoId && GISCUS.categoryId);
 ---
 
 {enabled && (
-  <section
-    aria-labelledby="comments-heading"
-    class="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-800"
-  >
-    <h2 id="comments-heading" class="mb-4 text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-      Comments
-    </h2>
-    <div id="giscus" class="min-h-48" data-config={JSON.stringify(GISCUS)}>
+  <section aria-labelledby="comments-heading" class="comments no-print">
+    <h2 id="comments-heading">Comments</h2>
+    <div id="giscus" data-config={JSON.stringify(GISCUS)}>
       <noscript>Comments are powered by Giscus and need JavaScript.</noscript>
     </div>
   </section>
 )}
 
+<style>
+  .comments {
+    max-width: 52rem;
+  }
+  h2 {
+    margin-bottom: var(--space-lg);
+    text-wrap: balance;
+    color: var(--color-ink);
+    font-size: var(--text-xl);
+  }
+  #giscus {
+    min-height: 12rem;
+  }
+</style>
+
 <script>
   const container = document.getElementById('giscus');
 
-  const theme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  // Giscus has no tokens to read, so it takes the nearest built-in themes.
+  const theme = () =>
+    document.documentElement.dataset.theme === 'light' ? 'light' : 'transparent_dark';
 
   const load = () => {
     if (!container) return;

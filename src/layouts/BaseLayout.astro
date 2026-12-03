@@ -1,6 +1,9 @@
 ---
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
+import globalCss from '../styles/global.css?raw';
+import bodyFont from '@fontsource/host-grotesk/files/host-grotesk-latin-400-normal.woff2?url';
+import displayFont from '@fontsource/host-grotesk/files/host-grotesk-latin-500-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE, AUTHOR, SOCIALS } from '../site.config';
@@ -65,17 +68,19 @@ const jsonLd = article
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
-      // Runs before first paint so there is no flash of the wrong theme.
+      // Runs before first paint, so the page never flashes the wrong colourway.
       (() => {
         const stored = localStorage.getItem('theme');
         const dark = stored
           ? stored === 'dark'
           : matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       })();
     </script>
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1013" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -120,20 +125,47 @@ const jsonLd = article
       </>
     )}
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {
+      /* The build strips CSS comments, so dev (or HALLMARK_STAMP=1) serves the Hallmark stamp for the render linter to read. */
+      (import.meta.env.DEV || process.env.HALLMARK_STAMP) && (
+        <style is:inline set:html={globalCss.match(/^(?:\s*\/\*[\s\S]*?\*\/)+/)?.[0] ?? ''}></style>
+      )
+    }
     <slot name="head" />
   </head>
-  <body class="flex min-h-dvh flex-col font-sans">
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-zinc-900 focus:shadow"
-    >
+  <body>
+    <a href="#main" class="skip-link">
       Skip to content
     </a>
     <Header />
-    <main id="main" class="mx-auto w-full max-w-3xl flex-1 px-5 py-10">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />
     <Analytics />
   </body>
 </html>
+
+<style is:global>
+  html {
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
+  }
+  .skip-link {
+    position: absolute;
+    top: var(--space-xs);
+    left: var(--space-xs);
+    z-index: var(--z-sticky-nav);
+    padding: var(--space-sm) var(--space-md);
+    border: var(--rule-hair) solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+</style>

@@ -1,36 +1,84 @@
 ---
-import { AUTHOR, SOCIALS } from '../site.config';
+import { AUTHOR, SITE, SOCIALS, SOCIAL_LABELS } from '../site.config';
 
-const labels: Record<keyof typeof SOCIALS, string> = {
-  github: 'GitHub',
-  linkedin: 'LinkedIn',
-  x: 'X',
-  bluesky: 'Bluesky',
-  mastodon: 'Mastodon',
-};
-const links = (Object.keys(SOCIALS) as (keyof typeof SOCIALS)[])
-  .filter((key) => SOCIALS[key])
-  .map((key) => ({ href: SOCIALS[key], label: labels[key] }));
+const links = [
+  { href: '/rss.xml', label: 'RSS feed', me: false },
+  ...(Object.keys(SOCIALS) as (keyof typeof SOCIALS)[])
+    .filter((key) => SOCIALS[key])
+    .map((key) => ({ href: SOCIALS[key], label: SOCIAL_LABELS[key], me: true })),
+];
 ---
 
-<footer class="border-t border-zinc-200 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
-  <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-5 py-6">
-    <p>
-      © {new Date().getFullYear()} {AUTHOR.name}
-    </p>
-    <ul class="flex flex-wrap gap-4">
-      {links.map(({ href, label }) => (
+<footer class="site-footer">
+  <div class="container colophon">
+    <div class="about">
+      <p class="mark">{SITE.title}</p>
+      <p class="muted">
+        Written by {AUTHOR.name} in Markdown, built with Astro, searched with Pagefind and hosted on
+        Vercel. © {new Date().getFullYear()}
+      </p>
+    </div>
+    <ul class="links" aria-label="Elsewhere">
+      {links.map(({ href, label, me }) => (
         <li>
-          <a href={href} rel="me noopener" class="hover:text-zinc-900 dark:hover:text-zinc-100">
+          <a href={href} rel={me ? 'me noopener' : undefined}>
             {label}
           </a>
         </li>
       ))}
-      <li>
-        <a href="/rss.xml" class="hover:text-zinc-900 dark:hover:text-zinc-100">
-          RSS
-        </a>
-      </li>
     </ul>
   </div>
 </footer>
+
+<style>
+  .site-footer {
+    border-top: var(--rule-hair) solid var(--color-rule);
+    background: var(--color-paper-3);
+  }
+  .colophon {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl) var(--gap-columns);
+    padding-block: var(--space-3xl);
+  }
+  .mark {
+    margin-bottom: var(--space-sm);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 500;
+    letter-spacing: var(--tracking-display);
+  }
+  .about p:last-child {
+    max-width: 48ch;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    justify-content: flex-end;
+    gap: var(--space-xs) var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--color-ink-2);
+    text-decoration-color: var(--color-rule-2);
+    transition: color var(--dur-short) var(--ease-out);
+  }
+  .links a:hover {
+    color: var(--color-accent);
+  }
+  @media (max-width: 52rem) {
+    .colophon {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .links {
+      justify-content: flex-start;
+    }
+  }
+</style>

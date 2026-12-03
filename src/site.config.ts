@@ -44,3 +44,11 @@ export const GISCUS = {
   inputPosition: 'top',
   lang: 'en',
 };
+
+export const SOCIAL_LABELS: Record<keyof typeof SOCIALS, string> = {
+  github: 'GitHub',
+  linkedin: 'LinkedIn',
+  x: 'X',
+  bluesky: 'Bluesky',
+  mastodon: 'Mastodon',
+};
