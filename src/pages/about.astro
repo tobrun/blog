@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR, SOCIALS } from '../site.config';
+
+const links = Object.entries(SOCIALS).filter(([, href]) => href);
+---
+
+<BaseLayout title="About" description={AUTHOR.bio}>
+  <div class="flex items-center gap-5">
+    <img src={AUTHOR.avatar} alt="" width="96" height="96" class="size-24 rounded-full" />
+    <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">{AUTHOR.name}</h1>
+  </div>
+  <div class="prose prose-zinc dark:prose-invert mt-8">
+    <p>{AUTHOR.bio}</p>
+    {links.length > 0 && (
+      <>
+        <h2>Elsewhere</h2>
+        <ul>
+          {links.map(([name, href]) => (
+            <li>
+              <a href={href} rel="me noopener" class="capitalize">
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </div>
+</BaseLayout>
