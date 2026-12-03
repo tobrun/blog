@@ -4,7 +4,7 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import TagList from '../components/TagList.astro';
-import { formatDate, postUrl, type Post } from '../utils/posts';
+import { formatDate, ogUrl, postUrl, type Post } from '../utils/posts';
 
 interface Props {
   post: Post;
@@ -15,11 +15,28 @@ interface Props {
 }
 
 const { post, headings, minutesRead, prev, next } = Astro.props;
-const { title, description, pubDate, updatedDate, tags, heroImage, heroImageAlt, draft } =
-  post.data;
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  tags,
+  heroImage,
+  heroImageAlt,
+  ogImage,
+  canonicalURL,
+  draft,
+} = post.data;
+const image = ogImage ? ogImage.src : ogUrl(post);
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  canonicalURL={canonicalURL}
+  article={{ publishedTime: pubDate, modifiedTime: updatedDate, tags }}
+>
   <article>
     <header class="mb-8">
       {draft && (
