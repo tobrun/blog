@@ -21,6 +21,7 @@ export async function getTags(): Promise<Map<string, Post[]>> {
 
 export const postUrl = (post: Post) => `/blog/${post.id}/`;
 export const tagUrl = (tag: string) => `/tags/${tag}/`;
+export const ogUrl = (post: Post) => `/og/${post.id}.png`;
 
 export function formatDate(date: Date): string {
   return date.toLocaleDateString('en-US', {
