@@ -41,7 +41,7 @@ jobs:
           # Offline: internal links and #anchors only, so the check never flakes
           # on third-party sites or share intent URLs.
           args: >-
-            --offline --no-progress --include-fragments
+            --offline --no-progress --include-fragments --index-files index.html
             --root-dir "${{ github.workspace }}/dist"
             'dist/**/*.html'
           fail: true
