@@ -4,6 +4,7 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import TagList from '../components/TagList.astro';
+import Comments from '../components/Comments.astro';
 import { formatDate, ogUrl, postUrl, type Post } from '../utils/posts';
 
 interface Props {
@@ -25,6 +26,7 @@ const {
   heroImageAlt,
   ogImage,
   canonicalURL,
+  comments,
   draft,
 } = post.data;
 const image = ogImage ? ogImage.src : ogUrl(post);
@@ -107,4 +109,6 @@ const image = ogImage ? ogImage.src : ogUrl(post);
       )}
     </nav>
   )}
+
+  {comments && <Comments />}
 </BaseLayout>
