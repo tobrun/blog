@@ -168,11 +168,11 @@ const image = ogImage ? ogImage.src : ogUrl(post);
     margin: var(--space-lg) 0 0;
   }
   .hero-figure :global(img) {
+    /* Show the whole image at its own aspect ratio, never cropped. */
     width: 100%;
-    max-height: 20rem;
+    height: auto;
     border: var(--rule-hair) solid var(--color-rule);
     border-radius: var(--radius-card);
-    object-fit: cover;
   }
   .post-body {
     display: grid;
