@@ -3,7 +3,7 @@
 export const SITE = {
   // Final production URL (no trailing slash). Drives canonical links, OG, RSS, sitemap and robots.txt.
   url: 'https://blog.tobrun.com',
-  title: 'Tobrun Van Nuland',
+  title: 'Tobrun',
   tagline: 'Notes on AI engineering, platform architecture and the craft of building software.',
   lang: 'en',
   locale: 'en_US',
@@ -31,14 +31,14 @@ export const SOCIALS = {
 };
 
 // Giscus comments, backed by GitHub Discussions on this repo.
-// Comments are disabled site-wide until categoryId is filled in: enable Discussions on
-// tobrun/blog, install the Giscus app, create an Announcement category called
-// Comments, then copy its data-category-id from https://giscus.app.
+// Threads go in the built-in Announcements category, where only maintainers and Giscus can
+// open new discussions. Needs the Giscus app installed on the repo: https://github.com/apps/giscus
+// Comments are hidden site-wide while repoId or categoryId is empty.
 export const GISCUS = {
   repo: 'tobrun/blog' as `${string}/${string}`,
   repoId: 'R_kgDOWFTNSg',
-  category: 'Comments',
-  categoryId: '',
+  category: 'Announcements',
+  categoryId: 'DIC_kwDOWFTNSs4DMqXE',
   mapping: 'pathname',
   reactionsEnabled: '1',
   inputPosition: 'top',

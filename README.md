@@ -99,8 +99,8 @@ Comments stay hidden until `GISCUS.repoId` and `GISCUS.categoryId` are set.
 1. Use a **public** repo with Discussions enabled. If this repo is private, create a separate public
    repo (e.g. `blog-comments`) just for Giscus.
 2. Install the [Giscus app](https://github.com/apps/giscus) on that repo.
-3. In the repo's Discussions, create a category called **Comments** with the
-   **Announcement** type, so only Giscus can create threads.
+3. Pick a Discussions category with the **Announcement** type, so only Giscus can create threads.
+   The built-in **Announcements** category works; this blog uses it.
 4. On [giscus.app](https://giscus.app), enter the repo, choose mapping **pathname**, pick the
    category, and copy `data-repo-id` and `data-category-id` into `src/site.config.ts`.
 
