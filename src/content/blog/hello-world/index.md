@@ -1,6 +1,6 @@
 ---
 title: 'Hello, world'
-description: 'My first blogpost, learn about who am I, what I will be writing about and how this blog was created.'
+description: 'Introduction to my new blog, learn why I care about human writing,about who am I and what I will be writing about.'
 pubDate: 2026-12-03
 tags: ['meta']
 heroImage: ./hero.png
