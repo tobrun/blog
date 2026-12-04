@@ -1,42 +1,42 @@
 // Single source of truth for site-wide settings.
-// Every value marked TODO is an Owner input; replace it before going live.
 
 export const SITE = {
   // Final production URL (no trailing slash). Drives canonical links, OG, RSS, sitemap and robots.txt.
   url: 'https://blog.tobrun.com',
-  // TODO: blog title, tagline and language
-  title: 'My Blog',
-  tagline: 'Notes on software, tools and the craft of building things.',
+  title: 'Tobrun Van Nuland',
+  tagline: 'Notes on AI engineering, platform architecture and the craft of building software.',
   lang: 'en',
   locale: 'en_US',
   postsPerPage: 10,
 };
 
 export const AUTHOR = {
-  // TODO: author details. Put the avatar image at public/avatar.png (square, ≥ 256px).
-  name: 'Your Name',
-  bio: 'Software engineer. I write about the things I build and the things I learn.',
+  // Avatar lives at public/avatar.png (square, ≥ 256px).
+  name: 'Tobrun Van Nuland',
+  bio: 'Staff Engineer at Mapbox and founder of Nurbot. I write about AI engineering, platform architecture and developer experience.',
   avatar: '/avatar.png',
   // X handle without @, used for twitter:creator. Leave empty to omit.
   twitter: '',
 };
 
-// TODO: social profile URLs. Empty strings are hidden in the footer.
+// Social profile URLs. Empty strings are hidden in the footer.
 // Every non-empty URL is also emitted as <link rel="me"> for verification.
 export const SOCIALS = {
-  github: 'https://github.com/your-handle',
-  linkedin: '',
+  github: 'https://github.com/tobrun',
+  linkedin: 'https://www.linkedin.com/in/tobrun',
+  huggingface: 'https://huggingface.co/tobrun',
   x: '',
   bluesky: '',
   mastodon: '',
 };
 
-// TODO: Giscus settings. Copy these from https://giscus.app after installing
-// the Giscus app on a public repo with Discussions enabled.
-// Comments are disabled site-wide until repoId and categoryId are filled in.
+// Giscus comments, backed by GitHub Discussions on this repo.
+// Comments are disabled site-wide until categoryId is filled in: enable Discussions on
+// tobrun/blog, install the Giscus app, create an Announcement category called
+// Comments, then copy its data-category-id from https://giscus.app.
 export const GISCUS = {
-  repo: 'your-handle/blog-comments' as `${string}/${string}`,
-  repoId: '',
+  repo: 'tobrun/blog' as `${string}/${string}`,
+  repoId: 'R_kgDOWFTNSg',
   category: 'Comments',
   categoryId: '',
   mapping: 'pathname',
@@ -48,6 +48,7 @@ export const GISCUS = {
 export const SOCIAL_LABELS: Record<keyof typeof SOCIALS, string> = {
   github: 'GitHub',
   linkedin: 'LinkedIn',
+  huggingface: 'Hugging Face',
   x: 'X',
   bluesky: 'Bluesky',
   mastodon: 'Mastodon',
