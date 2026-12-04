@@ -1,6 +1,6 @@
 ---
 title: 'Modern take on code review'
-description: "In this blogpost I will showcase how I've revised my code review setup for the agentic era. It's showcases the concepts and comcrete guidelines if you want to setup your own automated code review."
+description: "How I've revised my code review setup for the agentic era, with the concepts and concrete guidelines to set up your own automated code review."
 pubDate: 2026-12-04
 tags: ['ai-eng', 'code-review']
 heroImage: ./hero.png
