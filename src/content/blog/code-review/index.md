@@ -1,5 +1,5 @@
 ---
-title: 'Modern take on code review'
+title: 'My take on modern code review'
 description: "How I've revised my code review setup for the agentic era, with the concepts and concrete guidelines to set up your own automated code review."
 pubDate: 2026-12-04
 tags: ['ai-eng', 'code-review']
@@ -9,17 +9,15 @@ heroImageAlt: 'Autonomous bot operating as a auto-merger'
 
 Over the last year, we have been hearing more and more about how code review is becoming the bottleneck of the software development lifecycle. While AI has significantly increased our ability to produce code, the process of reviewing that code hasn't changed. I've heard many statements from friends and colleagues about pull requests becoming too big, AI-generated code being too verbose, and that we are spending too much time reviewing other people AI slop.
 
-To combat this, I've been exploring a different way of doing code review, one that allows me to scale the amount of work I can get done without scaling the amount of time I spend reviewing code.
+To resolve this, I've been exploring a different way of doing code review, one that allows me to scale the amount of work I can get done without scaling the amount of time I spend reviewing code.
 
 ## A different perspective on code
 
-From the early days of AI coding agents, I've always treated the output of AI in a similar way to the output of a code generator.
+From the early days of AI coding agents, I've always treated the output of AI in a similar way to the output of a code generator. When using a code generator, you are typically not interested in the code itself. You are more interested in what the code does. You don't necessarily care how readable the generated code is because you don't intend to maintain it directly. It's a means to get a job done. You change something, regenerate and validate the outcome.
 
-When using a code generator, you are typically not interested in the code itself. You are more interested in what the code does. You don't necessarily care how readable the generated code is because you don't intend to maintain it directly. It's a means to get a job done. You change something, regenerate and validate the outcome.
+This is similar to how we historically moved from writing assembly to higher-level programming languages. We introduced a level of abstraction and shifted our attention and judgement towards a different layer of the work. While AI-generated code doesn't have the same guarantees as the output of a traditional determenistic code generator, I believe there is a similar opportunity to change the way we operate.
 
-I'm noticing a similarity with how we historically moved from writing assembly to higher-level programming languages. We introduced a level of abstraction and shifted our attention and judgement towards a different layer of the work. While AI-generated code doesn't have the same guarantees as the output of a traditional determenistic code generator, I believe there is a similar opportunity to change the way we operate.
-
-This doesn't mean we should stop caring about code quality or maintainability. It means we should reconsider how much of that responsibility requires direct human involvement and where we should be spending our time and effort (more about this in a later blogpost).
+This doesn't mean we should stop caring about code quality or maintainability. It means we should reconsider how much requires direct human attention and where we should be spending our time and effort (more about this attention in a later blogpost!).
 
 ## Code review in its current form
 
