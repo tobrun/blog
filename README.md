@@ -37,6 +37,18 @@ npm run dev          # http://localhost:4321, drafts included
 
    The post will live at `/blog/my-new-post/`.
 
+   `post.md` is a blank starting point. The other templates add a structure and writing prompts
+   for a specific type of post. The prompts are HTML comments: answer them in your own words and
+   delete them as you go.
+
+   | Template             | Use it when you want to                                 |
+   | -------------------- | ------------------------------------------------------- |
+   | `idea.md`            | Explain one concept so the reader can think with it     |
+   | `opinion.md`         | Take a position and argue for it                        |
+   | `build-log.md`       | Show what you built, the decisions and what you learned |
+   | `deep-dive.md`       | Explain how something works under the hood              |
+   | `lessons-learned.md` | Look back on an experience and pull out what transfers  |
+
 2. Fill in the frontmatter. Keep `draft: true` while you write.
 3. Put images in the same folder and reference them relatively, e.g. `![Alt text](./diagram.png)`.
    They are converted to responsive WebP at build time.
