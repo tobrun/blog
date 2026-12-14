@@ -19,7 +19,7 @@ This has led me to archive my old repository and start over with a new one calle
 
 When I initially started adopting spec-driven development, I was committing all of the specifications I was developing. The idea was that these specifications would become an integral part of the documentation of the project. It didn't take me that long to notice that this wasn't effective. Specs drift, specs rot, and over time you end up with a collection of Markdown files that no longer align with how your software works.
 
-I continued to use Markdown files for planning but stopped committing them to the codebase. What I did start committing, thanks to Ryan Day, was two different files: `decisions.md` and `contracts.md`.
+I continued to use Markdown files for planning but stopped committing them to the codebase. What I did start committing, thanks to [Ryan Day](https://ryan.day/), was two different files: `decisions.md` and `contracts.md`.
 
 Over time, I've experimented with a variety of other files, including `architecture.md`, `boundaries.md,`etc. but these two files stood out the most and are the ones I still retain in my new way of working.
 
