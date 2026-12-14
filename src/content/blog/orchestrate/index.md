@@ -41,7 +41,7 @@ More recently, I've started moving away from describing these contracts in Markd
 
 Now that code has become cheap with AI, building a custom linter for your own project has become feasible. Previously, I wouldn't have considered investing the time to build domain or project specific tooling to enforce architectural requirements.
 
-The additional benefit is that I'm no longer relying on an LLM jude to evaluate correctness, I can now enforce these contracts through deterministic tooling.
+The additional benefit is that I'm no longer relying on an LLM judge to evaluate correctness, I can now enforce these contracts through deterministic tooling.
 
 ## **Introducing Orchestrate**
 
