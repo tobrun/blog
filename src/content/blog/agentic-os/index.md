@@ -1,6 +1,6 @@
 ---
 title: 'Towards an agentic operating system'
-description: "How I invision how Operations Systems will evolve in next years."
+description: 'How I invision how Operations Systems will evolve in next years.'
 pubDate: 2026-12-09
 tags: ['ai-eng', 'future-vision', 'agentic-os', 'agent']
 heroImage: ./hero.png

@@ -1,6 +1,6 @@
 ---
 title: "Spec-Driven Development Is Dead. Here's How I Work Now."
-description: "Why I'm moving away from spec-driven development and handing more autonomy over to AI coding agents. Introducing Orchestrate, my new approach to agentic software engineering with less guidance and a stronger focus on verification."
+description: "Why I'm moving away from spec-driven development and giving AI coding agents more autonomy. Introducing Orchestrate: less guidance, more verification."
 pubDate: 2026-12-14
 tags: ['ai-engineer', 'workflow', 'spec-driven-development']
 heroImage: ./hero.png
