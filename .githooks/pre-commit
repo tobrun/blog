@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the same checks as CI (.github/workflows) so a commit that would fail
+# the deploy is rejected locally. `astro check` validates post frontmatter
+# against the content schema in src/content.config.ts.
+set -e
+
+cd "$(git rev-parse --show-toplevel)"
+
+npm run --silent check
+npm run --silent lint
+npm run --silent format:check

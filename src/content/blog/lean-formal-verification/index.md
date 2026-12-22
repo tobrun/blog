@@ -1,6 +1,6 @@
 ---
 title: 'Introduction to Formal Verification and Lean'
-description: 'A practical introduction to formal verification with Lean, exploring how we can use mathematical proofs to verify AI-generated code and integrate them into our existing software engineering workflows.'
+description: 'A practical introduction to formal verification with Lean, and how mathematical proofs can verify AI-generated code in our software engineering workflows.'
 pubDate: 2026-12-22
 tags:
   ['lean', 'formal-verification', 'verification', 'quality', 'ai-engineering', 'software-factory']

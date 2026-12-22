@@ -122,3 +122,10 @@ Comments stay hidden until `GISCUS.repoId` and `GISCUS.categoryId` are set.
 
 `.github/workflows/ci.yml` runs on every PR and push to `main`: `npm ci`, `astro check`, ESLint,
 Prettier, the full build including Pagefind, and a Lychee check of internal links and anchors.
+
+### Pre-commit hook
+
+`.githooks/pre-commit` runs `astro check`, ESLint and Prettier before every commit, so a post whose
+frontmatter breaks the content schema (for example a `description` over 160 characters) is rejected
+locally instead of failing the deploy.
+`npm install` activates it by pointing `core.hooksPath` at `.githooks`.
