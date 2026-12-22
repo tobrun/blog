@@ -1,7 +1,7 @@
 ---
 title: 'Feeding the assembly line, keeping the software factories running.'
 description: 'How an army of autonomous agents could continuously source, research and prioritize work to feed the Software Factory assembly line..'
-pubDate: 2026-17-04
+pubDate: 2026-12-17
 tags: ['ai-eng', 'software-factory', 'autonomous-agents']
 heroImage: ./hero.png
 heroImageAlt: 'Autonomous agents sourcing work for the software factory.'
